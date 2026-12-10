@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The m=1 divisor sum equals 1 and sigma(2)=3. Lean division by zero is defined as zero at the extra coefficient index m=0.",
+      "clause": "sigma",
+      "conclusion": "The product in the exponent coefficient is exactly sigma(m) times sigma(2m), cast to the rationals before division.",
+      "definitions": "ArithmeticFunction.sigma 1 m denotes the sum of first powers of the positive divisors of m. The second occurrence uses the argument 2*m.",
+      "dependencies": "Mathlib ArithmeticFunction.sigma supplies the divisor sums, and rational casts and division give the prescribed input coefficients.",
+      "hypotheses": "The divisor-sum formula is used at positive indices in both formal logarithms. At degree zero the Lean rational input evaluates to zero.",
+      "nonvacuity": "The series definitions provide a rational coefficient at every natural index and the positive-index divisor sums are well-defined finite sums.",
+      "quantifiers": "The source uses every positive integer m as the input of the divisor sum. PowerSeries.mk takes a natural-number coefficient index.",
+      "scope_and_credit": "A382124 entry name and FORMULA (1) identify the divisor-sum function. The linked A382125 name uses the same two factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient at degree zero of the input is zero because rational division by zero returns zero. Its exponential therefore has constant term one.",
+      "clause": "series-a",
+      "conclusion": "The coefficient a(n) is PowerSeries.coeff n hannaA382124. The input in the exponent has the exact denominator 3m from FORMULA (1).",
+      "definitions": "The frozen hannaA382124 is the exponential of a rational formal series with coefficient sigma(m)*sigma(2m)/(3*m) at each positive degree m.",
+      "dependencies": "The construction uses PowerSeries.mk and PowerSeries.exp with substitution over ℚ and the Mathlib divisor sum of exponent one.",
+      "hypotheses": "The division by 3 and by m both take place in ℚ. The formal substitution uses a zero-constant input, as required in the manuscript.",
+      "nonvacuity": "The fixed formal exponential exists for the specified zero-constant input, including the ordinary coefficient a(0)=1.",
+      "quantifiers": "For every positive m the exponent input uses its specified rational coefficient. All output degrees are natural numbers.",
+      "scope_and_credit": "Hanna gives this generating function in A382124 FORMULA (1), with the sequence starting at degree zero. The fixed upstream A definition is identical.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 the Lean coefficient formula returns zero, representing the omitted constant term of the source sum. The exponential has b(0)=1.",
+      "clause": "series-b",
+      "conclusion": "The coefficient b(n) is PowerSeries.coeff n hannaA382125. The absence of the factor 3 in the denominator distinguishes B from A.",
+      "definitions": "The frozen hannaA382125 is the exponential of the rational series with coefficient sigma(m)*sigma(2m)/m at every positive degree.",
+      "dependencies": "The power series exponential and substitution use the same Mathlib operations as the A series, with the prescribed different input coefficients.",
+      "hypotheses": "The input has zero constant coefficient and every denominator at positive degree is nonzero. The construction is in ℚ.",
+      "nonvacuity": "The specified rational formal series is defined for all natural coefficient indices through the formal exponential.",
+      "quantifiers": "The sum defining the B exponent ranges over all positive integers m, and the output coefficients are naturally indexed.",
+      "scope_and_credit": "A382124 COMMENTS links to A382125 with its full generating function as the link title. The fixed upstream B definition matches it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k=0 term of the exponential is one. At any fixed positive output degree only finitely many positive powers of the zero-constant input can contribute.",
+      "clause": "formal-exp",
+      "conclusion": "Formal substitution into the exponential represents the source exponential in both named rational series.",
+      "definitions": "PowerSeries.exp ℚ represents the ordinary formal exponential whose degree-k coefficient is the reciprocal of k factorial.",
+      "dependencies": "The construction uses Mathlib PowerSeries.exp and PowerSeries.subst on the explicit rational input, without any analytic convergence premise.",
+      "hypotheses": "The input to each exponential has zero constant term. In each coefficient at zero, division by the rational natural-number cast of zero yields zero.",
+      "nonvacuity": "The rational field admits every reciprocal of k factorial and the zero-constant series permit formal substitution.",
+      "quantifiers": "The outer exponential is summed over nonnegative k while each inner formal input is supported at positive degrees.",
+      "scope_and_credit": "The manuscript makes the formal generating-function interpretation explicit. Both frozen definitions agree with fixed Lean source lines 71–77.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the four coefficients are a(0), b(0), b(1), and b(2). No positive-index restriction or finite cutoff excludes these cases.",
+      "clause": "indices-and-integers",
+      "conclusion": "The first conjunct gives integer witnesses for b(3n) and a(n), and the second gives integer witnesses for both remaining b coefficients. The three mod-three relations are conjoined.",
+      "definitions": "The four rational coefficients are a(n), b(3n), b(3n+1), and b(3n+2) of the named formal series. Each equality to an integer witness uses its rational cast.",
+      "dependencies": "PowerSeries.coeff extracts rational coefficients and ℤ witnesses are compared by integer congruence notation [ZMOD 3].",
+      "hypotheses": "There is no extra hypothesis on the natural index or on the coefficients. Integrality is included in the conclusions, so integer congruences are meaningful.",
+      "nonvacuity": "The parameter domain ℕ is inhabited by zero. The series definitions are fixed, and the existence of integer witnesses is an actual proof obligation.",
+      "quantifiers": "Both conjuncts universally quantify n : ℕ. Their integer witnesses depend on n and exist for every n, including n=0.",
+      "scope_and_credit": "The A382125 archived quotation quantifies n >= 0 in both clauses of its COMMENTS. The source consists of integer sequence terms, and fixed claim lines 39–42 supply these witnesses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case n=0 compares b(0) with a(0). Both series have constant coefficient one under the fixed definitions.",
+      "clause": "residue-0",
+      "conclusion": "The relation u ≡ v [ZMOD 3] expresses b(3n) ≡ a(n) modulo 3, including the intended comparison direction.",
+      "definitions": "The integer u is the coefficient of B at 3*n and v is the coefficient of A at n. Congruence [ZMOD 3] is taken on ℤ.",
+      "dependencies": "The equality of rational coefficients with the integer witnesses connects PowerSeries.coeff to Int.ModEq at modulus 3.",
+      "hypotheses": "The only index condition is n ≥ 0. Existence of integer representatives for these rational coefficients must be established as part of the claim.",
+      "nonvacuity": "The universal formula is exercised at every natural index. Its existential coefficient witnesses must satisfy both coefficient equalities and the congruence.",
+      "quantifiers": "For each n in ℕ, the first conjunct supplies the integer pair u and v witnessing the corresponding two coefficients.",
+      "scope_and_credit": "A382125 COMMENTS first clause and A382124 COMMENTS line 204 state the same comparison by symmetry of congruence. Fixed Cube.claim first conjunct has precisely this direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least allowed n is zero, which includes b(1). As n ranges over all naturals the indices exhaust the positive class 1 modulo 3.",
+      "clause": "residue-1",
+      "conclusion": "The first congruence of the second conjunct is u ≡ 0 [ZMOD 3], meaning that b(3n+1) is divisible by three.",
+      "definitions": "The first witness u represents the rational B coefficient with index 3*n+1, and its relation is integer congruence to zero.",
+      "dependencies": "The named B series, ordinary coefficient extraction, integer cast equality and integer congruence give meaning to the vanishing residue.",
+      "hypotheses": "The source imposes only n ≥ 0 and uses integer sequence terms. The Lean target proves that the coefficient has an integer witness.",
+      "nonvacuity": "The index 1 occurs when n=0 and no hypothesis can make the assertion vacuous. Witness u must equal the fixed rational coefficient.",
+      "quantifiers": "The second conjunct universally quantifies over all natural n, with an integer pair chosen separately for each index.",
+      "scope_and_credit": "The first vanishing congruence in A382125 COMMENTS second clause is a distinct conclusion alongside the residue-zero comparison. Fixed Cube.claim includes it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 this asks about b(2). The indices 3*n+2 exhaust the natural indices congruent to two modulo three.",
+      "clause": "residue-2",
+      "conclusion": "The relation v ≡ 0 [ZMOD 3] exactly gives the vanishing of b(3n+2) modulo three, together with the other relation in this conjunct.",
+      "definitions": "The index is 3*n+2, the source B coefficient is rational, and v represents an integer with zero residue modulo three.",
+      "dependencies": "The argument uses ordinary rational coefficient extraction for B and integer congruence of its witness at modulus three.",
+      "hypotheses": "The universal n ≥ 0 condition of the source applies to this congruence too. Integrality is an asserted coefficient equality in Lean.",
+      "nonvacuity": "The coefficient at index two is already an instance of the claim. The fixed series and integer witness impose a substantive unconditional assertion.",
+      "quantifiers": "The second conjunct covers every n : ℕ. Its second integer witness v corresponds to the coefficient at index 3*n+2.",
+      "scope_and_credit": "A382125 COMMENTS second clause explicitly includes both nonzero index classes. The last relation of fixed Cube.claim is this second vanishing congruence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "efcd387d68e71f4c3c68a266cc667f6a4282d0a131ea7487d3a206d415394bdd",
+  "repository": "lean4human/L4H-20261210-100815-A8B9-oeis-a382125-hanna-sigma-exponential-mod-three-cube",
+  "reviewer_operation": "site-review-HCpq1RwFLykPPnYp_mjEimq4VVhBm34syfI2NYV6guM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A382124 HTML snapshot identifies the divisor sum and generators in the entry name, COMMENTS lines 202 and 204, and FORMULA (1) line 247. The archived A382125 verbatim quotation at line 15, reproduced in the fixed Lean declaration comments at lines 37–38, contains the first comparison and both vanishing congruences. The frozen manuscript reproduces both generating functions, the formal exponential interpretation, all nonnegative indices and the integer-coefficient obligations. The eight anchored clauses cover these definitions, the universal integer-witness obligations and every displayed congruence. A382124 repeats the first comparison with sides reversed, and A382125 adds the two remaining residue classes. The separately archived original A382125 page and its dated comment revision were unavailable, so attribution uses the designated fixed quotation and corroborating source, with the source year 2025 and no exact open-as-of date.",
+  "source_digest": "b8a434edf8f3875b563a4ef2afc22df8c737c3da5c418f6d2dea9a886fc9a601",
+  "target_id": "proposition"
+}
