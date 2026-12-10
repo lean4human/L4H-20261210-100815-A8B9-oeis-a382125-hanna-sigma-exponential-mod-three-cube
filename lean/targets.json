@@ -24,6 +24,30 @@
           "value": "该猜想由 $A(x)$ 的系数确定 $B(x)$ 的每个系数模 $3$ 的余数。约化到 $(\\mathbb Z/3\\mathbb Z)[[x]]$ 后，它给出 $B(x)=A(x^3)$。"
         }
       },
+      "review": {
+        "boundary_cases": "The source sums start at m=1 while the Lean inputs at m=0 are zero by rational division. The quantified n starts at zero, so a(0), b(0), b(1), and b(2) are included.",
+        "correspondence": {
+          "conclusion": "Every natural n must yield integer witnesses for a(n), b(3n), b(3n+1), and b(3n+2), with b(3n) congruent to a(n) and both remaining b coefficients congruent to zero modulo three.",
+          "correspondence": "Each formula in the decoded bilingual request and frozen README matches the mathematical objects, factor of three, exponent, index and congruence in Target.lean. The fixed upstream definitions and claim agree by textual comparison after replacing qualified names and whitespace.",
+          "definitions": "The two rational formal exponentials use sigma(m)*sigma(2m) divided by 3*m and m, respectively, at positive degrees. Lean division at zero supplies the required zero constant term of each input. PowerSeries.coeff gives the ordinary coefficient.",
+          "hypotheses": "The sole index restriction is nonnegativity. Both fixed series have zero-constant exponent inputs by construction. Integer witnesses are required in the proposition, with no assumed integrality or further restrictions on n.",
+          "reviewer": "site-review-HCpq1RwFLykPPnYp_mjEimq4VVhBm34syfI2NYV6guM",
+          "scope": "The complete A382125 conjectural conjunction is registered. A382124 COMMENTS separately poses the symmetric first conjunct. The two further vanishing congruences appear together in A382125. The source year and proposing author are attributed using the archived source and fixed declaration.",
+          "source_statement": "A382125 COMMENTS contains the comparison at 3*n and two vanishing congruences at 3*n+1 and 3*n+2, all for n >= 0. The archived verbatim quotation is corroborated by the fixed Lean declaration comment, and the companion A382124 HTML supplies both generating functions and the symmetric comparison."
+        },
+        "dependencies": "Mathlib supplies ArithmeticFunction.sigma, rational formal power series and integer congruence. The source target uses those definitions directly. Solution.lean cites the fixed TrureTuring result separately for proof verification.",
+        "domains": "All coefficient indices and series degrees are natural numbers. The power series have rational coefficients and congruences are on integer representatives of those coefficients.",
+        "evidence": {
+          "audit_sha256": "3463831dd2324e95dbef531e79c15c3ba8b50f7dac7064c70e7828b96ed7f931",
+          "owner_pull_request": 1,
+          "proposal_sha256": "efcd387d68e71f4c3c68a266cc667f6a4282d0a131ea7487d3a206d415394bdd"
+        },
+        "nonvacuity": "The series are uniquely specified formal exponential substitutions at zero-constant inputs. The universally quantified domain includes all natural indices, and integer witnesses belong to the conclusion.",
+        "preparer": "site-publication-54952fa6934635fa5d48ba08a9a1648dcdfd6383",
+        "reviewer": "site-review-HCpq1RwFLykPPnYp_mjEimq4VVhBm34syfI2NYV6guM",
+        "source_sha256": "b8a434edf8f3875b563a4ef2afc22df8c737c3da5c418f6d2dea9a886fc9a601",
+        "target_digest": "97b8326da9fa40632b94c967c773caee3f09c87562544a645425372474806a2d"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "54952fa6934635fa5d48ba08a9a1648dcdfd6383",
         "sha256": "b8a434edf8f3875b563a4ef2afc22df8c737c3da5c418f6d2dea9a886fc9a601"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "97b8326da9fa40632b94c967c773caee3f09c87562544a645425372474806a2d"
     }
   }
